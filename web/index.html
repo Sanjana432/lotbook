@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>LotBook · Lot reconciliation</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to lot reconciliation</a>
+  <header><div><a href="/">LotBook</a><span>Trade ledger</span></div></header>
+  <main id="main">
+    <h1>Lot reconciliation</h1>
+    <p class="intro">Replay purchases, sales, and corrections. Follow each sale back to its original purchase lots.</p>
+    <section class="panel controls" aria-label="Ledger controls">
+      <form id="example"><label for="version">Sample ledger</label><select id="version"><option value="original">Original trades</option><option value="corrected">Corrected purchase price</option></select><button type="submit">Load sample</button></form>
+      <details><summary>Analyze ledger JSON</summary><label for="ledger">Trade events</label><textarea id="ledger" rows="10" maxlength="262144" spellcheck="false"></textarea><button type="button" id="replay">Replay ledger</button></details>
+      <p id="status" role="status" aria-live="polite">Reading the sample ledger…</p>
+    </section>
+    <section id="report" aria-label="Reconciliation results" hidden>
+      <div class="summary" id="summary"></div>
+      <div class="grid">
+        <section class="panel" aria-labelledby="sales-title"><div class="heading"><h2 id="sales-title">Sales and cost basis</h2><p>Select a sale to see its lot allocations.</p></div><div class="body"><select id="sales" aria-label="Sale to inspect"></select><div class="scroll" tabindex="0" role="region" aria-label="Sale allocations"><table><thead><tr><th scope="col">Purchase lot</th><th scope="col">Units sold</th><th scope="col">Basis applied</th></tr></thead><tbody id="allocations"></tbody></table></div></div></section>
+        <section class="panel" aria-labelledby="open-title"><div class="heading"><h2 id="open-title">Open lots</h2><p>Units and cost remaining after replay.</p></div><div class="scroll" tabindex="0" role="region" aria-label="Open lot holdings"><table><thead><tr><th scope="col">Lot</th><th scope="col">Units</th><th scope="col">Remaining basis</th></tr></thead><tbody id="open"></tbody></table></div></section>
+      </div>
+      <section class="panel adjustments" aria-labelledby="adjust-title"><div class="heading"><h2 id="adjust-title">Adjustments applied</h2></div><ul id="adjustments"></ul></section>
+    </section>
+  </main>
+</body>
+</html>
