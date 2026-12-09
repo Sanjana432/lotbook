@@ -36,3 +36,5 @@ Use **Analyze ledger JSON** or run `go run . replay ledger.json`. The amount fie
 A purchase adds its fee to the lot cost. A sale subtracts its fee from proceeds. For a partial sale, remaining basis is the original basis times the remaining fraction of the lot, rounded half-up to a cent. The allocation is the previous remaining basis minus the new remaining basis. Splitting a sale cannot change the total basis assigned to its units. Per-position and portfolio totals use bounded integer arithmetic and the engine rejects more than 512 events or 256 KiB of input.
 
 This fictional long-only model does not include market data, tax rules, short positions, splits, or fractional units. It separates activity by asset and exposes acquisition, recognized, and remaining basis for reconciliation. The tests cover adjustment validation, FIFO allocation, aggregate reconciliation, split rounding, and the shared CLI and HTTP report.
+
+[Engineering walkthrough](ENGINEERING.md) covers a reproducible comparison, the expected evidence, and the model boundary.
